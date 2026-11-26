@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedVerse Studio · Aprender decidiendo en ciencias de la salud</title>
+<meta name="description" content="Plataforma educativa para crear y resolver misiones clínicas con retroalimentación formativa, experiencia (XP) y analítica de aprendizaje en ciencias de la salud.">
+<meta name="theme-color" content="#0F4C81">
+<meta property="og:title" content="MedVerse Studio">
+<meta property="og:description" content="Misiones clínicas con retroalimentación formativa, XP y analítica de aprendizaje.">
+<meta property="og:image" content="/app/icons/Icon-512.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F4C81; --navy-deep:#123C68; --teal:#2AA7A1; --teal-deep:#0F7081;
+  --ink:#182A3A; --muted:#5B6B7D; --canvas:#F3F6FA; --line:#E1E8EF; --card:#FFFFFF;
+  --ok:#24835A; --ok-bg:#E8F5ED; --warn:#9A6A14; --warn-bg:#FFF4DC;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(243,246,250,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.05rem}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:.94rem;color:var(--muted)}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:.96rem;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(15,76,129,.25)}
+.btn-primary:hover{background:var(--navy-deep)}
+.btn-ghost{border-color:#C9D6E2;background:#fff;color:var(--navy)}
+.btn-sm{padding:9px 18px;font-size:.9rem}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep);background:#E3F3F2;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.3rem,4.8vw,3.6rem);color:var(--navy-deep)}
+.hero h1 em{font-style:italic;color:var(--teal-deep)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);margin:22px 0 30px;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero small{display:block;margin-top:18px;color:var(--muted);font-size:.85rem}
+
+/* mission mock */
+.mock{background:var(--card);border-radius:24px;box-shadow:0 24px 60px rgba(18,60,104,.16);border:1px solid var(--line);overflow:hidden}
+.mock-top{background:linear-gradient(135deg,var(--navy-deep),var(--teal-deep));color:#fff;padding:20px 24px}
+.mock-top .meta{display:flex;justify-content:space-between;font-size:.8rem;color:#BFE8E6;margin-bottom:6px}
+.mock-top h3{font-size:1.25rem}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:14px}
+.bar span{display:block;height:100%;width:50%;background:#7FE0D9;border-radius:6px}
+.mock-body{padding:22px 24px 24px}
+.q{font-weight:600;margin-bottom:14px}
+.opt{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:9px;font-size:.93rem;background:#FAFCFD}
+.opt b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#EEF3F7;font-size:.8rem;color:var(--muted);flex:none}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:#F1F7F8;border-left:4px solid var(--teal);font-size:.88rem;color:var(--ink)}
+.xp{display:inline-flex;margin-top:14px;font-weight:700;font-size:.85rem;color:var(--ok);background:var(--ok-bg);padding:5px 12px;border-radius:999px}
+
+/* sections */
+section{padding:80px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--navy-deep)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:var(--canvas);border-radius:var(--radius);padding:28px;border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Fraunces",serif;font-size:2.4rem;color:var(--teal);opacity:.55;position:absolute;right:22px;top:14px}
+.step h3{font-size:1.3rem;margin-bottom:10px;color:var(--navy)}
+.step p{color:var(--muted);font-size:.96rem}
+.step .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:14px}
+
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.role{border-radius:22px;padding:34px;border:1px solid var(--line);background:#fff}
+.role.teacher{background:linear-gradient(160deg,#fff 40%,#EAF2F8)}
+.role.student{background:linear-gradient(160deg,#fff 40%,#E6F5F2)}
+.role h3{font-size:1.5rem;margin-bottom:6px}
+.role .who{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+.role ul{list-style:none;display:grid;gap:11px;margin-bottom:26px}
+.role li{display:flex;gap:10px;font-size:.96rem}
+.role li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:9px}
+
+.exps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.exp{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.exp .course{font-size:.8rem;color:var(--teal-deep);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.exp h3{font-size:1.2rem;margin:8px 0 10px}
+.exp p{color:var(--muted);font-size:.93rem;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;background:#EEF3F7;color:var(--ink)}
+.chip.pub{background:var(--ok-bg);color:var(--ok)}
+.chip.draft{background:var(--warn-bg);color:var(--warn)}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pillar{padding:24px;border-radius:var(--radius);background:var(--canvas);border:1px solid var(--line)}
+.pillar h3{font-size:1.08rem;color:var(--navy);margin-bottom:8px}
+.pillar p{font-size:.92rem;color:var(--muted)}
+
+.notice{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:var(--warn-bg);border:1px solid #F1DDB0;border-radius:var(--radius);padding:24px 26px}
+.notice svg{width:28px;height:28px;color:var(--warn)}
+.notice h3{font-size:1.1rem;margin-bottom:6px;color:#6E4C0E}
+.notice p{font-size:.94rem;color:#5E4A26}
+
+.final{background:linear-gradient(135deg,var(--navy-deep),var(--teal-deep));color:#fff;border-radius:28px;padding:56px 40px;text-align:center}
+.final h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.final p{color:#D9E8F1;margin:14px auto 28px;max-width:36em}
+.final .btn-primary{background:#fff;color:var(--navy-deep);box-shadow:none}
+.final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.final .cta-row{justify-content:center}
+
+footer{padding:36px 0 48px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:26px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .steps,.exps{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0 40px}
+  section{padding:56px 0}
+  .pillars{grid-template-columns:1fr}
+  .role{padding:26px}
+  .final{padding:42px 22px}
+  .cta-row .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="/favicon.svg" alt="">MedVerse Studio</a>
+    <ul>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#roles">Roles</a></li>
+      <li><a href="#experiencias">Experiencias</a></li>
+      <li><a href="#enfoque">Enfoque pedagógico</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="/app/">Abrir la aplicación</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Ciencias de la salud · Aprendizaje activo</span>
+      <h1>Aprender a decidir antes de <em>estar frente al paciente</em>.</h1>
+      <p class="lead">MedVerse Studio permite al docente diseñar misiones clínicas con retroalimentación formativa y al estudiante resolverlas, acumular experiencia (XP) y evidenciar su progreso. Todo desde el navegador, sin instalar nada.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/app/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          Abrir la aplicación
+        </a>
+        <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <small>Versión de demostración (MVP). Dentro de la app eliges el rol docente o estudiante.</small>
+    </div>
+
+    <div class="mock" aria-label="Ejemplo de misión clínica">
+      <div class="mock-top">
+        <div class="meta"><span>Fundamentos de enfermería</span><span>Pregunta 1 de 2</span></div>
+        <h3>Código azul: primeros 5 minutos</h3>
+        <div class="bar"><span></span></div>
+      </div>
+      <div class="mock-body">
+        <p class="q">Al encontrar a una persona inconsciente, ¿cuál es tu primera acción?</p>
+        <div class="opt ok"><b>A</b>Verificar que la escena sea segura</div>
+        <div class="opt"><b>B</b>Iniciar compresiones de inmediato</div>
+        <div class="opt"><b>C</b>Buscar su historia clínica</div>
+        <div class="opt"><b>D</b>Administrar oxígeno sin valoración</div>
+        <div class="feedback"><strong>Retroalimentación:</strong> la seguridad de la escena protege al paciente y al equipo antes de iniciar la valoración.</div>
+        <span class="xp">+25 XP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Un ciclo breve: diseñar, jugar, analizar</h2>
+      <p>Cada misión cierra el circuito entre la intención pedagógica del docente y la evidencia de aprendizaje del estudiante.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="tag">Docente</span>
+        <h3>Diseñar la experiencia</h3>
+        <p>Define curso, tema, objetivo, duración y dificultad. Redacta preguntas con cuatro opciones y una explicación formativa para cada una. Publica o retira cuando lo necesites.</p>
+      </div>
+      <div class="step">
+        <span class="tag">Estudiante</span>
+        <h3>Resolver la misión</h3>
+        <p>El estudiante enfrenta decisiones en escenarios ficticios, recibe retroalimentación inmediata tras cada respuesta y suma XP por su desempeño.</p>
+      </div>
+      <div class="step">
+        <span class="tag">Evidencia</span>
+        <h3>Analizar el progreso</h3>
+        <p>Indicadores de intentos, acierto global y resultados por experiencia. Exporta los resultados en CSV para tu registro o investigación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Dos vistas, una misma plataforma</h2>
+      <p>Al abrir la aplicación puedes alternar entre el rol docente y el rol estudiante para explorar ambas experiencias.</p>
+    </div>
+    <div class="roles">
+      <div class="role teacher">
+        <h3>Docente</h3>
+        <p class="who">Para quien diseña y acompaña el aprendizaje</p>
+        <ul>
+          <li>Crear, editar, publicar, retirar y eliminar experiencias</li>
+          <li>Banco de preguntas con explicación formativa</li>
+          <li>Panorama del grupo y últimos intentos registrados</li>
+          <li>Analítica de rendimiento y exportación a CSV</li>
+        </ul>
+        <a class="btn btn-primary" href="/app/">Entrar como docente</a>
+      </div>
+      <div class="role student">
+        <h3>Estudiante</h3>
+        <p class="who">Para quien aprende tomando decisiones</p>
+        <ul>
+          <li>Misiones publicadas para su curso</li>
+          <li>Retroalimentación inmediata en cada pregunta</li>
+          <li>Experiencia acumulada (XP) y misiones completadas</li>
+          <li>Seguimiento personal del porcentaje de acierto</li>
+        </ul>
+        <a class="btn btn-primary" href="/app/" style="background:var(--teal-deep)">Entrar como estudiante</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencias" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experiencias incluidas en la demostración</h2>
+      <p>Tres misiones de muestra para explorar la plataforma. Los casos son ficticios y tienen fines exclusivamente formativos.</p>
+    </div>
+    <div class="exps">
+      <article class="exp">
+        <span class="course">Fundamentos de enfermería</span>
+        <h3>Código azul: primeros 5 minutos</h3>
+        <p>Priorizar acciones seguras ante una emergencia simulada.</p>
+        <div class="chips"><span class="chip">8 min</span><span class="chip">Intermedio</span><span class="chip pub">Publicada</span></div>
+      </article>
+      <article class="exp">
+        <span class="course">Microbiología clínica</span>
+        <h3>Reto de bioseguridad</h3>
+        <p>Reconocer medidas de protección en un entorno clínico.</p>
+        <div class="chips"><span class="chip">6 min</span><span class="chip">Inicial</span><span class="chip pub">Publicada</span></div>
+      </article>
+      <article class="exp">
+        <span class="course">Propedéutica médica</span>
+        <h3>Decisiones en valoración inicial</h3>
+        <p>Aplicar una secuencia de valoración en un caso ficticio.</p>
+        <div class="chips"><span class="chip">10 min</span><span class="chip">Intermedio</span><span class="chip draft">Borrador</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="enfoque">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Enfoque pedagógico</h2>
+      <p>La plataforma traduce principios de aprendizaje activo en interacciones concretas y medibles.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><h3>Aprender decidiendo</h3><p>El escenario exige elegir una acción, no recordar una definición: se entrena el razonamiento clínico.</p></div>
+      <div class="pillar"><h3>Retroalimentación formativa</h3><p>Cada respuesta se acompaña del porqué, convirtiendo el error en oportunidad de aprendizaje.</p></div>
+      <div class="pillar"><h3>Gamificación con sentido</h3><p>XP y misiones completadas sostienen la motivación y hacen visible el avance.</p></div>
+      <div class="pillar"><h3>Evidencia para mejorar</h3><p>Los resultados por experiencia orientan ajustes de diseño y decisiones docentes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="notice" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <div>
+        <h3>Versión de demostración</h3>
+        <p>Los datos se guardan solo en el navegador de cada dispositivo; no existe aún cuenta de usuario ni servidor. El selector de rol cambia la vista, no es un control de acceso. No ingreses datos personales ni información clínica real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Prueba tu primera misión ahora</h2>
+      <p>Funciona en computadora, tableta y teléfono. También puedes instalarla como aplicación desde el menú del navegador.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/app/">Abrir MedVerse Studio</a>
+        <a class="btn btn-ghost" href="#como-funciona">Volver a cómo funciona</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MedVerse Studio · Proyecto de innovación tecno-pedagógica</span>
+    <span>Dr. John F. Granados Romero · Universidad de Guayaquil</span>
+  </div>
+</footer>
+
+</body>
+</html>
